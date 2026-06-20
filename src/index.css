@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #F7FBFD;
+
+  --heading: #111827;
+
+  --text: #4B5563;
+
+  --primary-blue: #25B8E7;
+
+  --primary-green: #7BC242;
+
+  --card-bg: #FFFFFF;
+
+  --border-light: #E5EEF3;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-heading {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  /* font-family: 'Plus Jakarta Sans', sans-serif; */
+}
+
+.font-body {
+  font-family: "Inter", sans-serif;
+ font-weight: 400;
+}
+
+.bg-paperpro {
+  background: linear-gradient(
+    135deg,
+    #F7FBFD 0%,
+    #EEF8FB 50%,
+    #F5FBF8 100%
+  );
+}
+
+.text-heading {
+  color: var(--heading);
+}
+
+.text-body {
+  color: var(--text);
+}
+
+.paperpro-gradient {
+  background: linear-gradient(
+    90deg,
+    #25B8E7,
+    #7BC242
+  );
+}
+
+.paperpro-text-gradient {
+  background: linear-gradient(
+    90deg,
+    #25B8E7,
+    #7BC242
+  );
+
+  background-clip: text;
+  color: transparent;
+}
