@@ -271,7 +271,7 @@ export default function NavBar() {
         className={`sticky top-5 z-40 max-w-5xl mx-4 md:mx-auto rounded-2xl border transition-all duration-400 ${
           scrolled
             ? 'bg-white/82 border-white/50 shadow-sm shadow-black/4'
-            : 'bg-white/68 border-white/40 shadow-none'
+            : 'bg-white/60 backdrop-blur-xl border border-white/30 shadow-lg shawdow-cyan-100/50'
         }`}
       >
         <div className="flex items-center justify-between px-5 py-3.5 md:px-7 md:py-4 relative">
