@@ -3,11 +3,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F7FBFD;
+  --background: #F8FCFD;
 
-  --heading: #111827;
+  --heading: #0F172A;
 
-  --text: #4B5563;
+  --text: #5B6472;
 
   --primary-blue: #25B8E7;
 
@@ -15,31 +15,46 @@
 
   --card-bg: #FFFFFF;
 
-  --border-light: #E5EEF3;
+  --border-light: rgba(37, 184, 231, 0.12);
 }
 
 body {
   font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--text);
 }
 
 .font-heading {
   font-family: "Sora", sans-serif;
-  font-weight: 700;
-  /* font-family: 'Plus Jakarta Sans', sans-serif; */
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .font-body {
   font-family: "Inter", sans-serif;
- font-weight: 400;
+  font-weight: 400;
 }
 
+/* Premium Hero Background */
+
 .bg-paperpro {
-  background: linear-gradient(
-    135deg,
-    #F7FBFD 0%,
-    #EEF8FB 50%,
-    #F5FBF8 100%
-  );
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(37, 184, 231, 0.15),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(123, 194, 66, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      #EDF8FC 0%,
+      #E6F5FB 50%,
+      #F2FAFD 100%
+    );
 }
 
 .text-heading {
@@ -65,6 +80,7 @@ body {
     #7BC242
   );
 
+  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
