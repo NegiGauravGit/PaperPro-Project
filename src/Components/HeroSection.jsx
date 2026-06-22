@@ -146,18 +146,18 @@ export default function Hero() {
             Trusted by 1000+ Families, Dairies & Laboratories
           </p>
 
-          <div className="flex items-center">
+          <div className="flex items-center gap-2">
             <div className="flex space-x-3">
               {users.map((user) =>(
                  <img 
                    src={user.image}
                    key={user.id}
                    alt="images"
-                   className="w-10 h-10 rounded-full border-2 border-white object-cover transition-all duration-300 hover:translate-y-1 hover:scale-105"
+                   className=" w-10 h-10 rounded-full border-2 border-white object-cover transition-all duration-300 hover:translate-y-1 hover:scale-105"
                   />
               ))}
             </div>
-            <div className="">
+            <div className=" ml-4 px-4 py-2 rounded-full bg-white/70 backdrop-blur-md border border-white/40 shadow-sm text-sm font-semibold text-slate-700">
               +1k
             </div>
           </div>
