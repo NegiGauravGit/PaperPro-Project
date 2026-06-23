@@ -6,9 +6,12 @@ import PaperProKit from '../assets/Images/testing kit.png'
 import PaperProCard from '../assets/Images/final card.png'
 import Dropper from '../assets/Images/dropper_new-removebg-preview.png'
 import users from '../Data/trustedPeople'
+import demo1 from '../assets/Images/demo1.jpg'
 
 export default function Hero() {
   const textRef = useRef(null);
+  const milkRef = useRef(null);
+  const pureRef = useRef(null);
   const cursorRef = useRef(null);
   const cardRef = useRef(null);
   const dropperRef = useRef(null);
@@ -17,7 +20,8 @@ export default function Hero() {
 
   useGSAP(() => {
     const line1 = "ARE YOU DRINKING";
-    const line2 = "PURE MILK ??";
+    const pure = "PURE "
+    const milk = "MILK ??"
     const blink = gsap.to(cursorRef.current, {
       opacity: 0,
       repeat: -1,
@@ -29,41 +33,25 @@ export default function Hero() {
     const tl = gsap.timeline();
 
     for (let i = 0; i <= line1.length; i++) {
-      tl.call(() => {
-        textRef.current.textContent = line1.slice(0, i);
-      });
+  tl.call(() => {
+    textRef.current.textContent = line1.slice(0, i);
+  });
+  tl.to({}, { duration: 0.05 });
+}
 
-      tl.to({}, {
-        duration: gsap.utils.random(0.04, 0.08),
-      });
-    }
+for (let i = 0; i <= pure.length; i++) {
+  tl.call(() => {
+    pureRef.current.textContent = pure.slice(0, i);
+  });
+  tl.to({}, { duration: 0.05 });
+}
 
-    tl.to({}, {
-      duration: 0.35,
-    });
-
-    for (let i = 0; i <= line2.length; i++) {
-      tl.call(() => {
-        textRef.current.textContent =
-          `${line1}\n${line2.slice(0, i)}`;
-      });
-
-      tl.to({}, {
-        duration: gsap.utils.random(0.04, 0.08),
-      });
-    }
-
-    tl.to({}, {
-      duration: 0.5,
-    });
-
-    tl.call(() => {
-      blink.kill();
-    });
-
-    tl.set(cursorRef.current, {
-      opacity: 0,
-    });
+for (let i = 0; i <= milk.length; i++) {
+  tl.call(() => {
+    milkRef.current.textContent = milk.slice(0, i);
+  });
+  tl.to({}, { duration: 0.05 });
+}
 
   }, []);
 
@@ -91,7 +79,7 @@ export default function Hero() {
       duration:1.2,
       ease:"power3.out"
     })
-  })
+  },[])
 
   return (
     <section className="px-10 py-10 md:px-30 md:py-20 md:flex gap-8 bg-paperpro paperpro-noise overflow-hidden">
@@ -109,6 +97,9 @@ export default function Hero() {
             "
           >
             <span ref={textRef}></span>
+            <br/>
+            <span ref={pureRef} className="bg-linear-to-r from-emerald-500 via-green-600 to-emerald-400 bg-clip-text text-transparent" ></span>
+            <span ref={milkRef} ></span>
             <span
               ref={cursorRef}
               className="
@@ -130,13 +121,13 @@ export default function Hero() {
         </div>
         {/* important button (watch demo, Buy Products) */}
         <div className="flex gap-6" >
-          <div className="flex items-center gap-2 bg-amber-400  px-6 py-3 rounded-2xl cursor-pointer transition-all duration-300 hover:translate-y-1 hover:shadow-lg hover:shadow-amber-200 hover:text-black hover:scale-110 hover:font-bold">
+          <div className="flex items-center gap-2 btn-primary px-6 py-3 rounded-2xl cursor-pointer ">
             <button>
               Explore Product
             </button>
             <LuArrowRight />
           </div>
-          <button className="bg-amber-400 px-6 py-3 rounded-2xl cursor-pointer transition-all duration-300 hover:translate-y-1 hover:shadow-lg hover:shadow-amber-200 hover:text-black hover:scale-110 hover:font-bold">
+          <button className="btn-primary px-6 py-3 rounded-2xl cursor-pointer ">
             Watch Demo
           </button>
         </div>
@@ -150,7 +141,7 @@ export default function Hero() {
             <div className="flex space-x-3">
               {users.map((user) =>(
                  <img 
-                   src={user.image}
+                   src={demo1}
                    key={user.id}
                    alt="images"
                    className=" w-10 h-10 rounded-full border-2 border-white object-cover transition-all duration-300 hover:translate-y-1 hover:scale-105"
@@ -165,10 +156,10 @@ export default function Hero() {
       </section>
       {/* left side Product showcase */}
       <section  className="md:px-5 flex-1 min-w-0 ">
-        <div className="relative w-[700px] h-[500px]">
-          <img ref={BoxRef} src={PaperProKit} alt="paperproKit" className="absolute left-0 top-0 z-10 w-[600px] " />
-          <img ref={cardRef} src={PaperProCard} alt="paperproCard" className="absolute right-39 top-45 z-30  w-[290px]" />
-          <img ref={dropperRef} src={Dropper} alt="paperproCard" className="absolute right-15 bottom-26 z-30 w-[300px]" />
+        <div className="relative w-175 h-125">
+          <img ref={BoxRef} src={PaperProKit} alt="paperproKit" className="absolute left-0 top-0 z-10 w-150 " />
+          <img ref={cardRef} src={PaperProCard} alt="paperproCard" className="absolute right-39 top-45 z-30  w-72.5" />
+          <img ref={dropperRef} src={Dropper} alt="paperproCard" className="absolute right-15 bottom-26 z-30 w-75" />
         </div>
       </section>
     </section>
